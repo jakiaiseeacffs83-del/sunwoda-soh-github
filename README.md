@@ -1,11 +1,11 @@
-# Sunwoda SOH Benchmark
+# LMM-PatchTSSA-Battery-SOH
 
-This repository is a minimal runnable release for same-temperature single-battery SOH validation on the open-source TBSI-Sunwoda dataset. It keeps runnable code for the core PatchTST-family models and released result files for the additional baselines used in the paper figures.
+This repository is a minimal runnable release for `LMM-PatchTSSA` for battery SOH prediction on the open-source TBSI-Sunwoda dataset. It keeps runnable code for the core PatchTST-family models and released result files for the additional baselines used in the paper figures.
 
 ## Repository Layout
 
 ```text
-sunwoda-soh-github/
+LMM-PatchTSSA-Battery-SOH/
   data/          # put the open-source Sunwoda dataset here
   layers/        # backbone layers required by the selected models
   models/        # PatchTST / PatchTSSA / LMM_PatchTST / LMM_PatchTSSA
@@ -107,3 +107,4 @@ The script exports:
 - `LMM_PatchTSSA` reuses `PatchTSSA` weights when available.
 - The plotting script keeps the full-view and zoom-view figures on the same canvas size for consistent paper layout.
 - The public release follows a hybrid strategy: core models are runnable, while additional paper baselines are provided as released result files for figure reproduction.
+- Recommended GitHub repository description: `Minimal runnable release for LMM-PatchTSSA for battery SOH prediction on the Sunwoda dataset, with released baseline results for figure reproduction.`

@@ -1,4 +1,4 @@
-This folder stores released CSV results for the additional baselines used in the paper figures.
+This folder stores released result files for the additional baselines used in the paper figures of `LMM-PatchTSSA-Battery-SOH`.
 
 Public release policy:
 
