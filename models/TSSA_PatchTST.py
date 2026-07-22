@@ -15,21 +15,6 @@ def to_4d(x, h, w):
 
 
 
-"""    
-    论文地址：https://ieeexplore.ieee.org/abstract/document/10817647/
-    论文题目：STMNet: Single-Temporal Mask-based Network for Self-Supervised Hyperspectral Change Detection （2025 一区TOP）
-    中文题目：STMNet：基于单时相掩膜的自监督高光谱变化检测网络（2025 一区TOP）
-    讲解视频：https://www.bilibili.com/video/BV1pzMLznEDV/
-        局部混合模块（Local Mixing Module，LMM）：
-            实际意义：①局部特征融合不足：传统卷积难以捕捉多方向局部细节（如边缘、纹理）。
-                    ②冗余信息干扰：HSI光谱波段中存在噪声和无关信息，传统方法无法动态抑制冗余。
-                    ③小目标与边缘检测弱：小尺度变化（如单棵植被、建筑边缘）因感受野限制易被漏检，需精细局部特征提取能力。
-            实现方式：①多方向卷积：用3×7和7×3卷积提取水平、垂直方向局部特征，与原始特征相加，扩大感受野并保留多方向细节。
-                    ②通道注意力：通过全局平均池化压缩空间维度，经 MLP和Swish激活生成通道权重，动态抑制冗余。
-                    ③特征加权融合：将多方向卷积特征与通道权重相乘，聚焦局部空间特征。
-            涨点以后如何写作？：【此部分 请务必看视频 视频更为详细】
-"""
-
 class Mlp(nn.Module):
     def __init__(self, in_features, hidden_features=None, out_features=None, drop=0.):
         super().__init__()

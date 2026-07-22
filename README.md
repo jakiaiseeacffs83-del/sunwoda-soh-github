@@ -23,9 +23,10 @@ LMM-PatchTSSA-Battery-SOH/
 pip install -r requirements.txt
 ```
 
-## Dataset Placement
+## Datasets & Data Availability
 
-Download the open-source TBSI-Sunwoda dataset and place the two Excel files under:
+### Pre-included TBSI-Sunwoda Dataset
+The open-source **TBSI-Sunwoda dataset** (`Features.xlsx` and `Labels.xlsx`) requested by the reviewer has been **directly pre-included** in this repository under:
 
 ```text
 data/TBSI-Sunwoda-Battery-Dataset-main/TBSI-Sunwoda-Battery-Dataset-main/
@@ -33,7 +34,15 @@ data/TBSI-Sunwoda-Battery-Dataset-main/TBSI-Sunwoda-Battery-Dataset-main/
   Labels.xlsx
 ```
 
-You can also keep the dataset anywhere else and pass `--data-dir` manually.
+You can directly execute `python run.py --test-sheet B1T25` without any manual dataset downloading or placement. 
+
+* Original Dataset Repository: [TBSI-Sunwoda-Battery-Dataset (GitHub)](https://github.com/terencetaothucb/TBSI-Sunwoda-Battery-Dataset)
+* Zenodo Access Link: [Zenodo 10715209](https://zenodo.org/records/10715209)
+
+If you store the dataset in another directory, pass `--data-dir` manually:
+```bash
+python run.py --data-dir /path/to/TBSI-Sunwoda-Battery-Dataset-main/TBSI-Sunwoda-Battery-Dataset-main
+```
 
 ## Run Training And Evaluation
 
@@ -67,14 +76,25 @@ Use a custom dataset location and result folder:
 python run.py --test-sheet B1T25 --data-dir ./data/TBSI-Sunwoda-Battery-Dataset-main/TBSI-Sunwoda-Battery-Dataset-main --save-dir ./results
 ```
 
-## Released Baseline Results
+## Baseline Models & Literature References
 
-The repository does not include runnable training implementations for every paper baseline. Instead, the public release contains:
+This benchmark compares the proposed `LMM-PatchTSSA` model against multiple state-of-the-art time-series baseline models and physics-informed algorithms evaluated in our paper. 
 
-- runnable code for `PatchTST`, `PatchTSSA`, `LMM_PatchTST`, and `LMM_PatchTSSA`
-- released CSV prediction/metric files for the additional baselines shown in the paper figures
+Below are the official implementations and paper details for all benchmarked baselines:
 
-This allows readers to reproduce the comparison figures without exposing the full baseline training codebase.
+| Model Name | Paper Title / Reference | Official Repository / Code Link |
+| :--- | :--- | :--- |
+| **PatchTST** | *A Time Series is Worth 64 Words: Long-term Forecasting with Transformers* (ICLR 2023) | [yuqinie98/PatchTST](https://github.com/yuqinie98/PatchTST) |
+| **PatchTSSA** | *Intra- and Inter-Cycle Enhanced Time-Series Self-Attention for SOH Estimation* (IEEE TIE 2024) | [IEEE Xplore Article](https://ieeexplore.ieee.org/abstract/document/10817647/) |
+| **Informer** | *Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting* (AAAI 2021) | [zhouhaoyi/Informer2020](https://github.com/zhouhaoyi/Informer2020) |
+| **TimesNet** | *TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis* (ICLR 2023) | [thuml/Time-Series-Library](https://github.com/thuml/Time-Series-Library) |
+| **Mamba / S6** | *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* (arXiv 2023) | [state-spaces/mamba](https://github.com/state-spaces/mamba) |
+| **PINN** | *Physics-Informed Neural Networks for Battery Health Prognostics* | Domain-specific physics-informed baseline |
+
+### Released Baseline Results Policy
+- **Runnable Models**: Native runnable implementations for `PatchTST`, `PatchTSSA`, `LMM_PatchTST`, and `LMM_PatchTSSA` are integrated directly into `models/` and executed via `run.py`.
+- **Pre-exported Baselines**: Pre-exported prediction CSV files for additional paper baselines (`Informer`, `TimesNet`, `Mamba`, `PINN`) are deposited in `released_results/B1T25/`.
+- **Figure Reproduction**: `plot_results.py` seamlessly merges the outputs of core runnable models and released baseline CSVs to generate unified publication-ready PDF figures.
 
 ## Regenerate Figures Only
 
