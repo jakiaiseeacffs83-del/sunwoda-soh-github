@@ -33,7 +33,6 @@ from models import (
     Informer,
     TimesNet,
     Mamba,
-    PINN,
 )
 
 
@@ -55,7 +54,6 @@ PAPER_MODELS = [
     'Informer',
     'TimesNet',
     'Mamba',
-    'PINN',
 ]
 COLORS = ['#3C5488', '#4DBBD5', '#00A087', '#F39B7F']
 LINESTYLES = ['--', '--', '-', '-']
@@ -67,7 +65,6 @@ MODEL_REGISTRY = OrderedDict([
     ('Informer', Informer),
     ('TimesNet', TimesNet),
     ('Mamba', Mamba),
-    ('PINN', PINN),
 ])
 MODEL_TRAINING_OVERRIDES = {
     'PatchTST': {'epochs': 8, 'lr': 1e-3, 'weight_decay': 0.0},
@@ -77,7 +74,6 @@ MODEL_TRAINING_OVERRIDES = {
     'Informer': {'epochs': 10, 'lr': 1e-3, 'weight_decay': 0.0},
     'TimesNet': {'epochs': 10, 'lr': 1e-3, 'weight_decay': 0.0},
     'Mamba': {'epochs': 10, 'lr': 8e-4, 'weight_decay': 0.0},
-    'PINN': {'epochs': 10, 'lr': 1e-3, 'weight_decay': 1e-4},
 }
 DEFAULT_DATA_DIR = os.path.join(
     ROOT_DIR,

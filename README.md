@@ -89,11 +89,10 @@ Below are the official implementations and paper details for all benchmarked bas
 | **Informer** | *Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting* (AAAI 2021) | [zhouhaoyi/Informer2020](https://github.com/zhouhaoyi/Informer2020) |
 | **TimesNet** | *TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis* (ICLR 2023) | [thuml/Time-Series-Library](https://github.com/thuml/Time-Series-Library) |
 | **Mamba / S6** | *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* (arXiv 2023) | [state-spaces/mamba](https://github.com/state-spaces/mamba) |
-| **PINN** | *Physics-Informed Neural Networks for Battery Health Prognostics* | Domain-specific physics-informed baseline |
 
 ### Released Baseline Results Policy
 - **Runnable Models**: Native runnable implementations for `PatchTST`, `PatchTSSA`, `LMM_PatchTST`, and `LMM_PatchTSSA` are integrated directly into `models/` and executed via `run.py`.
-- **Pre-exported Baselines**: Pre-exported prediction CSV files for additional paper baselines (`Informer`, `TimesNet`, `Mamba`, `PINN`) are deposited in `released_results/B1T25/`.
+- **Pre-exported Baselines**: Pre-exported prediction CSV files for additional paper baselines (`Informer`, `TimesNet`, `Mamba`) are deposited in `released_results/B1T25/`.
 - **Figure Reproduction**: `plot_results.py` seamlessly merges the outputs of core runnable models and released baseline CSVs to generate unified publication-ready PDF figures.
 
 ## Regenerate Figures Only
