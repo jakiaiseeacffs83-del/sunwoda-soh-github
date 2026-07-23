@@ -78,22 +78,22 @@ python run.py --test-sheet B1T25 --data-dir ./data/TBSI-Sunwoda-Battery-Dataset-
 
 ## Baseline Models & Literature References
 
-This benchmark compares the proposed `LMM-PatchTSSA` model against multiple state-of-the-art time-series baseline models and physics-informed algorithms evaluated in our paper. 
+This benchmark compares the proposed `LMM-PatchTSSA` model against multiple state-of-the-art time-series baseline models evaluated in our paper. 
 
-Below are the official implementations and paper details for all benchmarked baselines:
+Below are the paper details and implementation references for all benchmarked models:
 
-| Model Name | Paper Title / Reference | Official Repository / Code Link |
+| Model Name | Paper Link | Implementation Reference |
 | :--- | :--- | :--- |
-| **PatchTST** | *A Time Series is Worth 64 Words: Long-term Forecasting with Transformers* (ICLR 2023) | [yuqinie98/PatchTST](https://github.com/yuqinie98/PatchTST) |
-| **PatchTSSA** | *Intra- and Inter-Cycle Enhanced Time-Series Self-Attention for SOH Estimation* (IEEE TIE 2024) | [IEEE Xplore Article](https://ieeexplore.ieee.org/abstract/document/10817647/) |
-| **Informer** | *Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting* (AAAI 2021) | [zhouhaoyi/Informer2020](https://github.com/zhouhaoyi/Informer2020) |
-| **TimesNet** | *TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis* (ICLR 2023) | [thuml/Time-Series-Library](https://github.com/thuml/Time-Series-Library) |
-| **Mamba / S6** | *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* (arXiv 2023) | [state-spaces/mamba](https://github.com/state-spaces/mamba) |
+| **PatchTST** | [A Time Series is Worth 64 Words (ICLR 2023)](https://arxiv.org/pdf/2211.14730.pdf) | [thuml/Time-Series-Library](https://github.com/thuml/Time-Series-Library) |
+| **PatchTSSA** | [Intra- and Inter-Cycle Enhanced TSSA for SOH Estimation (IEEE TIE 2024)](https://ieeexplore.ieee.org/abstract/document/10817647/) | This repository |
+| **Informer** | [Informer: Beyond Efficient Transformer (AAAI 2021)](https://ojs.aaai.org/index.php/AAAI/article/view/17325/17132) | [thuml/Time-Series-Library](https://github.com/thuml/Time-Series-Library) |
+| **TimesNet** | [TimesNet: Temporal 2D-Variation Modeling (ICLR 2023)](https://openreview.net/pdf?id=ju_Uqw384Oq) | [thuml/Time-Series-Library](https://github.com/thuml/Time-Series-Library) |
+| **Mamba / S6** | [Mamba: Linear-Time Sequence Modeling with Selective State Spaces (arXiv 2023)](https://arxiv.org/abs/2312.00752) | [johnma2006/mamba-minimal](https://github.com/johnma2006/mamba-minimal) |
 
 ### Released Baseline Results Policy
-- **Runnable Models**: Native runnable implementations for `PatchTST`, `PatchTSSA`, `LMM_PatchTST`, and `LMM_PatchTSSA` are integrated directly into `models/` and executed via `run.py`.
-- **Pre-exported Baselines**: Pre-exported prediction CSV files for additional paper baselines (`Informer`, `TimesNet`, `Mamba`) are deposited in `released_results/B1T25/`.
-- **Figure Reproduction**: `plot_results.py` seamlessly merges the outputs of core runnable models and released baseline CSVs to generate unified publication-ready PDF figures.
+- **Runnable Models**: All models listed above (PatchTST, PatchTSSA, LMM_PatchTST, LMM_PatchTSSA, Informer, TimesNet, Mamba) are natively implemented in `models/` and can be trained and evaluated via `run.py`.
+- **Pre-exported Baselines**: Pre-exported prediction CSV files are also deposited in `released_results/B1T25/` for direct figure reproduction.
+- **Figure Reproduction**: `plot_results.py` seamlessly merges model outputs and released baseline CSVs to generate unified publication-ready PDF figures.
 
 ## Regenerate Figures Only
 
