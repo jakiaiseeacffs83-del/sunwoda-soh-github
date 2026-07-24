@@ -89,10 +89,11 @@ Below are the paper details and implementation references for all benchmarked mo
 | **Informer** | [Informer: Beyond Efficient Transformer (AAAI 2021)](https://ojs.aaai.org/index.php/AAAI/article/view/17325/17132) | [thuml/Time-Series-Library](https://github.com/thuml/Time-Series-Library) |
 | **TimesNet** | [TimesNet: Temporal 2D-Variation Modeling (ICLR 2023)](https://openreview.net/pdf?id=ju_Uqw384Oq) | [thuml/Time-Series-Library](https://github.com/thuml/Time-Series-Library) |
 | **Mamba / S6** | [Mamba: Linear-Time Sequence Modeling with Selective State Spaces (arXiv 2023)](https://arxiv.org/abs/2312.00752) | [johnma2006/mamba-minimal](https://github.com/johnma2006/mamba-minimal) |
+| **PINN** | [Physics-informed neural network for lithium-ion battery degradation stable modeling and prognosis (Nature Communications 2024)](https://doi.org/10.1038/s41467-024-48779-z) | [wang-fujin/PINN4SOH](https://github.com/wang-fujin/PINN4SOH) |
 
 ### Released Baseline Results Policy
-- **Runnable Models**: All models listed above (PatchTST, PatchTSSA, LMM_PatchTST, LMM_PatchTSSA, Informer, TimesNet, Mamba) are natively implemented in `models/` and can be trained and evaluated via `run.py`.
-- **Pre-exported Baselines**: Pre-exported prediction CSV files are also deposited in `released_results/B1T25/` for direct figure reproduction.
+- **Runnable Models**: PatchTST, PatchTSSA, LMM_PatchTST, LMM_PatchTSSA, Informer, TimesNet, and Mamba are natively implemented in `models/` and can be trained and evaluated via `run.py`.
+- **Pre-exported Baselines**: Pre-exported prediction CSV files for PINN and other baselines are deposited in `released_results/B1T25/` for direct figure reproduction.
 - **Figure Reproduction**: `plot_results.py` seamlessly merges model outputs and released baseline CSVs to generate unified publication-ready PDF figures.
 
 ## Regenerate Figures Only
